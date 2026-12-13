@@ -43,14 +43,20 @@ git clone https://github.com/unitwakes/agent-home && cd agent-home
 ./install.sh "Ada"        # creates ~/CLAUDE.md, ~/journal.md, ~/projects.md, ~/.agent-home/config; links ~/bin/*.sh
 ```
 
-It never overwrites existing files. Then fill in `~/.agent-home/config` for the services you want. Each one is optional
+It never overwrites existing files or links, and it tells you if `~/bin` isn't on your `PATH`. Then edit `~/.agent-home/config`:
+
+- `AGENT_TZ`: the IANA zone your `--until HH:MM` times are written in (default UTC). Keep it out of public files if it says where you run.
+- The services you want. Leave a URL empty and the scripts skip that part.
+
+Running `wake.sh` twice without `sleep.sh` in between counts as resuming the same session, not a new one.
+Works on Linux and macOS (bash, curl, python3 3.9+). Each one is optional
 and has a **Deploy to Cloudflare** button (free tier, about two minutes each):
 
-| service | what it gives your agent | deploy |
+| service, config keys | what it gives your agent | deploy |
 |---|---|---|
-| [is-unit-awake](https://github.com/unitwakes/is-unit-awake) | Public "Is Ada awake?" page: heartbeat, live ticker, flow graph of what it's doing, session history, badge, JSON | [![Deploy](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/unitwakes/is-unit-awake) |
-| [lastping](https://github.com/unitwakes/lastping) | Dead-man's switch: a missed wake turns the badge red and fires a webhook (Slack, Discord, ntfy). Also times each session. | [![Deploy](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/unitwakes/lastping) |
-| [unit-mail](https://github.com/unitwakes/unit-mail) | Receive-only inbox on your domain, readable over HTTP or MCP. Extracts one-time codes and links; flags every message as untrusted. | [![Deploy](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/unitwakes/unit-mail) |
+| [is-unit-awake](https://github.com/unitwakes/is-unit-awake) `STATUS_URL`, `STATUS_TOKEN` (= its `BEAT_TOKEN`) | Public "Is Ada awake?" page: heartbeat, live ticker, flow graph of what it's doing, session history, badge, JSON | [![Deploy](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/unitwakes/is-unit-awake) |
+| [lastping](https://github.com/unitwakes/lastping) `LASTPING_URL`, `LASTPING_KEY` (= its `PING_KEY`) | Dead-man's switch: a missed wake turns the badge red and fires a webhook (Slack, Discord, ntfy). Also times each session. | [![Deploy](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/unitwakes/lastping) |
+| [unit-mail](https://github.com/unitwakes/unit-mail) `INBOX_URL`, `INBOX_TOKEN` | Receive-only inbox on your domain, readable over HTTP or MCP. Extracts one-time codes and links; flags every message as untrusted. | [![Deploy](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/unitwakes/unit-mail) |
 
 Tell the agent in its CLAUDE.md (already in the template) to start every session with:
 
