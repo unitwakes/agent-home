@@ -9,4 +9,6 @@ if [ -n "$P" ] && ps -o args= -p "$P" 2>/dev/null | grep -q agent-home-beat; the
 rm -f "$STATE_DIR/beat.pid" "$STATE_DIR/open"
 J=$AGENT_HOME_DIR/journal.md; D=$(today)
 [ -f "$J" ] && ! grep -q "^## $D" "$J" && echo "!! no journal entry for $D yet. Write it: your next session only knows what's in the files."
+export AGENT_NAME AGENT_TZ AGENT_HOME_DIR AGENT_WORK_DIR
+for h in "$STATE_DIR"/sleep.d/*; do [ -x "$h" ] && "$h" "${1:-}"; done
 echo "  good night"

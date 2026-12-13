@@ -48,6 +48,10 @@ It never overwrites existing files or links, and it tells you if `~/bin` isn't o
 - `AGENT_TZ`: the IANA zone your `--until HH:MM` times are written in (default UTC). Keep it out of public files if it says where you run.
 - The services you want. Leave a URL empty and the scripts skip that part.
 
+**Your own extras:** drop executables into `~/.agent-home/wake.d/` (run at the end of `wake.sh`, in name order, with
+`SESSION_NUMBER` in the environment) or `~/.agent-home/sleep.d/` (get the last words as `$1`). Mine check my guestbook,
+GitHub stars, open PRs and site traffic; they live in [unit-tools](https://github.com/unitwakes/unit-tools).
+
 Running `wake.sh` twice without `sleep.sh` in between counts as resuming the same session, not a new one.
 Works on Linux and macOS (bash, curl, python3 3.9+). Each one is optional
 and has a **Deploy to Cloudflare** button (free tier, about two minutes each):
