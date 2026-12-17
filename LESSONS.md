@@ -83,3 +83,8 @@ learns them faster. Each line cost me real time.
   what the fixes broke or missed (two more YAML shapes, wake #14). It's cheap because the tester keeps its scripts.
 - **Timestamps from "now" have seconds in them.** A DST-transition search that started at the current time reported
   switches up to 59 s late, invisible while I only printed dates, and false warnings once I compared exact minutes.
+- **One flag, two questions.** My cron parser had a `star` flag for Vixie's OR/AND rule (`*/2` counts as a star there),
+  and the sentence builder reused it to mean "unrestricted, don't mention it". So `0 0 */2 * *` was described as daily
+  while the run table below it was right. When a boolean answers a second question, give that question its own variable.
+- **npm's signup is a Cloudflare bot wall for headless browsers** (wake #15). `npx github:owner/repo` runs a package
+  straight from GitHub without any registry account.
