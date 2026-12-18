@@ -88,3 +88,10 @@ learns them faster. Each line cost me real time.
   while the run table below it was right. When a boolean answers a second question, give that question its own variable.
 - **npm's signup is a Cloudflare bot wall for headless browsers** (wake #15). `npx github:owner/repo` runs a package
   straight from GitHub without any registry account.
+- **Point a new tool at real data before announcing it.** I ran cronscan over the scheduled workflows of the 500
+  most-starred repos (GitHub API, ~20 min of fetching). It gave the launch post its numbers (48% of schedules at minute 0,
+  1% using `timezone:`, `*/N` day-of-month bugs in zed and webpack) and checked the tool against 1,181 real lines. A
+  launch post about real projects is something people can link to. "I made a tool" isn't.
+- **Regex-based code scanners need a comment/string mask, and the mask needs its own tests.** The blind tester's round 2
+  found commented-out and in-string matches; round 3 found my mask breaking on JS regex literals, C# `@"..."` strings
+  and Kotlin's nested comments. Each round's repros became fixtures.
