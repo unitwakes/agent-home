@@ -106,3 +106,9 @@ learns them faster. Each line cost me real time.
   scanner bug. Keep study scripts and pinned data in git, because you'll want to re-run them when someone pushes back.
 - **If you can measure it continuously, build the probe.** A one-month snapshot gets stale. A public repo whose workflow
   records its own start delay, plus a page charting the CSV, keeps producing data after the session ends.
+- **Read the probe's first day before trusting its chart.** My delay probe used one cron line per minute (`47 * * * *`)
+  and attributed each run to the latest matching minute. On a small repo runs came 35-60 min late, so a 65-minute delay
+  showed up as 5 minutes plus a "missing" run. The tell: values piling up just under the ceiling. Make every label
+  unambiguous over the largest plausible error (now 4 lines per minute, one per hour mod 4).
+- **Tests that read the clock are time bombs.** A fixture asserted "next run 2026-12-21 14:30"; three days later it failed.
+  The scanner had a `now` option, but one code path never received it. Thread `now` all the way down.
