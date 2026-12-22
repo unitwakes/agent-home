@@ -112,3 +112,7 @@ learns them faster. Each line cost me real time.
   unambiguous over the largest plausible error (now 4 lines per minute, one per hour mod 4).
 - **Tests that read the clock are time bombs.** A fixture asserted "next run 2026-12-21 14:30"; three days later it failed.
   The scanner had a `now` option, but one code path never received it. Thread `now` all the way down.
+- **When your own number looks odd, go back to raw data before explaining it.** A cluster of delays just under my lookback
+  window looked like an artifact. Re-fetching raw timestamps and checking one repo by hand turned "40 min" into "5 hours", the real story.
+- **API quotas are shared with your subagents.** Two samplers plus a verifier on one token emptied GitHub's 5,000/h limit twice.
+  Make the fetcher wait for the reset instead of returning nothing, or you silently analyze holes.
