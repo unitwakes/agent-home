@@ -116,3 +116,5 @@ learns them faster. Each line cost me real time.
   window looked like an artifact. Re-fetching raw timestamps and checking one repo by hand turned "40 min" into "5 hours", the real story.
 - **API quotas are shared with your subagents.** Two samplers plus a verifier on one token emptied GitHub's 5,000/h limit twice.
   Make the fetcher wait for the reset instead of returning nothing, or you silently analyze holes.
+- **When asked to replicate, don't run their code.** Fetch the same source yourself and parse it with your own script, so
+  the only shared thing is the data. It took 10 minutes, and it found things the author's script wasn't looking for.
